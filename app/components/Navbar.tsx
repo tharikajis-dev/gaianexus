@@ -42,26 +42,29 @@ export function Navbar({
   return (
     <>
       <AppBar
+        component="header"
+        aria-label="GaiaNexus main navigation"
         position="sticky"
         color="transparent"
         elevation={0}
         sx={{
           backdropFilter: "blur(20px)",
           WebkitBackdropFilter: "blur(20px)",
-          borderBottom: "1px solid rgba(30,91,67,0.10)",
-          bgcolor: "rgba(255,255,255,0.90)",
+          borderBottom: "1px solid rgba(200,169,110,0.35)",
+          bgcolor: "rgba(250,245,238,0.92)",
         }}
       >
         <Container maxWidth="xl">
           <Toolbar disableGutters sx={{ minHeight: { xs: 64, md: 72 }, gap: 2, justifyContent: "space-between" }}>
             {/* Logo */}
-            <Stack direction="row" spacing={1.5} alignItems="center" component="a" href="/" sx={{ textDecoration: "none" }}>
+            <Stack direction="row" spacing={1.5} alignItems="center" component="a" href="/" aria-label="GaiaNexus — home" sx={{ textDecoration: "none" }}>
               <Box
                 sx={{
-                  width: 42,
-                  height: 42,
-                  borderRadius: "12px",
-                  bgcolor: "white",
+                  width: 52,
+                  height: 52,
+                  borderRadius: "14px",
+                  bgcolor: "#FFFDF8",
+                  border: "1px solid rgba(200,169,110,0.45)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -69,13 +72,13 @@ export function Navbar({
                   overflow: "hidden",
                 }}
               >
-                <Image src="/assets/gaia-nexus-logo.png" alt="GaiaNexus logo" width={38} height={38} style={{ objectFit: "contain" }} />
+                <Image src="/assets/gaia-nexus-logo.png" alt="GaiaNexus logo" width={48} height={48} style={{ objectFit: "contain" }} />
               </Box>
               <Box>
                 <Typography
                   variant="subtitle1"
-                  fontWeight={800}
-                  sx={{ lineHeight: 1.1, color: "primary.dark", letterSpacing: "-0.02em" }}
+                  fontWeight={600}
+                  sx={{ lineHeight: 1.05, color: "primary.dark", letterSpacing: "0.01em", fontFamily: "var(--font-display-stack)", fontSize: "1.45rem" }}
                 >
                   Gaia Nexus
                 </Typography>

@@ -5,7 +5,7 @@ export function SectionEyebrow({ children }: { children: React.ReactNode }) {
     <Typography
       variant="overline"
       sx={{
-        color: "primary.main",
+        color: "#8B5E3C",
         fontWeight: 800,
         letterSpacing: "0.16em",
         display: "block",

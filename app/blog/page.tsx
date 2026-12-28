@@ -17,11 +17,11 @@ export default function BlogPage() {
     <Box className="min-h-screen" sx={{ bgcolor: "transparent" }}>
       <Navbar locale={locale} setLocale={setLocale} t={t} />
 
-      <Box sx={{ py: { xs: 9, md: 14 } }}>
+      <Box component="main" sx={{ py: { xs: 9, md: 14 } }}>
         <Container maxWidth="xl">
           <Box sx={{ textAlign: "center", maxWidth: 720, mx: "auto", mb: { xs: 6, md: 8 } }}>
             <SectionEyebrow>{t.blog.eyebrow}</SectionEyebrow>
-            <Typography variant="h2" sx={{ mt: 1.5, mb: 2 }}>
+            <Typography variant="h2" component="h1" sx={{ mt: 1.5, mb: 2 }}>
               {t.blog.title}
             </Typography>
             <Typography color="text.secondary" sx={{ lineHeight: 1.75 }}>
@@ -63,7 +63,7 @@ export default function BlogPage() {
                       </Typography>
                     </Stack>
                   </Stack>
-                  <Typography variant="h5" fontWeight={700} sx={{ mb: 1.5, letterSpacing: "-0.01em" }}>
+                  <Typography variant="h5" component="h2" fontWeight={700} sx={{ mb: 1.5, letterSpacing: "-0.01em" }}>
                     {post.title}
                   </Typography>
                   <Typography color="text.secondary" sx={{ lineHeight: 1.75 }}>
