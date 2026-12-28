@@ -38,7 +38,7 @@ import { useLocale } from "@/app/hooks/useLocale";
 import { Navbar } from "@/app/components/Navbar";
 import { Footer } from "@/app/components/Footer";
 import { SectionEyebrow } from "@/app/components/SectionEyebrow";
-import { Hero3DScene, LivingSoil3D, TiltCard } from "@/app/components/ThreeD";
+import { Hero3DScene, LivingSoil3D, OutcomesBackdrop, TiltCard } from "@/app/components/ThreeD";
 
 export default function Home() {
   const [locale, setLocale] = useLocale();
@@ -700,73 +700,98 @@ export default function Home() {
       <Box
         id="benefits"
         sx={{
-          py: { xs: 9, md: 14 },
+          py: { xs: 12, md: 17 },
           position: "relative",
           overflow: "hidden",
+          isolation: "isolate",
+          bgcolor: "#081C14",
         }}
       >
-        <Image
-          src="/assets/defense-priming-02.png"
-          alt=""
-          fill
-          style={{ objectFit: "cover", objectPosition: "center" }}
-        />
+        {/* Current BG photo (field + Aman bottles from defense-priming-02.png),
+            cropped free of poster text and re-graded deep-green / golden. */}
+        <Box className="gaia-outcomes-photo" aria-hidden="true">
+          <Image
+            src="/assets/benefits-field-bg.jpg"
+            alt=""
+            fill
+            sizes="100vw"
+            style={{ objectFit: "cover", objectPosition: "68% 42%" }}
+          />
+        </Box>
         <Box sx={{
-          position: "absolute", inset: 0,
-          background: "linear-gradient(105deg, rgba(8,28,20,0.94) 0%, rgba(13,42,30,0.86) 58%, rgba(83,55,36,0.72) 100%)",
+          position: "absolute", inset: 0, zIndex: 1,
+          background:
+            "radial-gradient(ellipse 55% 45% at 88% 0%, rgba(255,196,96,0.34) 0%, transparent 62%), linear-gradient(102deg, rgba(6,24,17,0.93) 0%, rgba(10,38,27,0.82) 52%, rgba(63,42,24,0.62) 100%), linear-gradient(180deg, rgba(8,28,20,0.55) 0%, transparent 26%, transparent 68%, rgba(6,24,17,0.72) 100%)",
           pointerEvents: "none",
         }} />
-        <Box sx={{
-          position: "absolute", inset: 0, opacity: 0.03,
-          backgroundImage: "radial-gradient(circle, #fff 1px, transparent 1px)",
-          backgroundSize: "32px 32px", pointerEvents: "none",
-        }} />
+        <OutcomesBackdrop />
         <Container maxWidth="xl" sx={{ position: "relative", zIndex: 1 }}>
           <Grid container spacing={4} alignItems="flex-end" sx={{ mb: { xs: 6, md: 8 } }}>
             <Grid size={{ xs: 12, md: 7 }}>
               <Typography
                 variant="overline"
-                sx={{ color: "#C8A96E", fontWeight: 700, letterSpacing: "0.14em", display: "block", mb: 1 }}
+                sx={{
+                  color: "#E7D3A7", fontWeight: 800, letterSpacing: "0.18em",
+                  display: "flex", alignItems: "center", gap: 1.5, mb: 1,
+                  "&::before": { content: '""', width: 44, height: 2, borderRadius: 2, background: "linear-gradient(90deg, #C8A96E, rgba(200,169,110,0))" },
+                }}
               >
                 {t.benefits.eyebrow}
               </Typography>
               <Typography
                 variant="h2"
                 sx={{
-                  color: "white",
+                  color: "#FFFDF8",
                   mt: 1,
-                  fontSize: { xs: "1.9rem", md: "2.6rem" },
-                  lineHeight: 1.1,
+                  fontSize: { xs: "2.15rem", md: "3.15rem" },
+                  lineHeight: 1.05,
+                  letterSpacing: "-0.015em",
+                  textShadow: "0 6px 32px rgba(0,0,0,0.45)",
                 }}
               >
                 {t.benefits.title}
               </Typography>
             </Grid>
             <Grid size={{ xs: 12, md: 5 }}>
-              <Typography sx={{ color: "rgba(255,255,255,0.62)", lineHeight: 1.7 }}>
+              <Typography sx={{ color: "rgba(250,245,238,0.84)", lineHeight: 1.75, fontSize: "1.02rem", borderLeft: "2px solid rgba(200,169,110,0.65)", pl: 2.5 }}>
                 {t.benefits.subtitle}
               </Typography>
             </Grid>
           </Grid>
 
-          <Grid container spacing={2}>
+          <Grid container spacing={2.25} sx={{ pb: { md: 4 } }}>
             {t.benefits.items.map((item, i) => (
               <Grid key={item} size={{ xs: 12, sm: 6, md: 4 }}>
                 <Box
                   sx={{
-                    p: 2.5,
-                    borderRadius: "16px",
-                    bgcolor: "rgba(255,255,255,0.06)",
-                    border: "1px solid rgba(255,255,255,0.10)",
-                    backdropFilter: "blur(8px)",
-                    transition: "all 0.2s",
-                    "&:hover": { bgcolor: "rgba(255,255,255,0.10)", borderColor: "rgba(200,169,110,0.30)" },
+                    p: 2.75,
+                    borderRadius: "20px",
+                    background: "linear-gradient(145deg, rgba(250,245,238,0.14) 0%, rgba(250,245,238,0.055) 100%)",
+                    border: "1px solid rgba(231,211,167,0.34)",
+                    boxShadow: "0 22px 44px rgba(0,0,0,0.34), inset 0 1px 0 rgba(255,255,255,0.20)",
+                    backdropFilter: "blur(14px) saturate(1.25)",
+                    WebkitBackdropFilter: "blur(14px) saturate(1.25)",
+                    transform: { md: `translateY(${(i % 3) * 14}px)` },
+                    transition: "transform 0.35s cubic-bezier(0.22,1,0.36,1), background 0.35s, border-color 0.35s",
+                    "@media (prefers-reduced-motion: reduce)": { transition: "none", transform: "none" },
+                    "&:hover": {
+                      background: "linear-gradient(145deg, rgba(250,245,238,0.20) 0%, rgba(200,169,110,0.12) 100%)",
+                      borderColor: "rgba(231,211,167,0.72)",
+                      transform: { md: `translateY(${(i % 3) * 14 - 7}px)` },
+                    },
                     height: "100%",
                   }}
                 >
                   <Stack direction="row" spacing={1.75} alignItems="flex-start">
-                    <CheckCircle sx={{ color: "#C8A96E", mt: "1px", fontSize: 20, flexShrink: 0 }} />
-                    <Typography sx={{ color: "rgba(255,255,255,0.82)", lineHeight: 1.6, fontSize: "0.92rem" }}>
+                    <Box sx={{
+                      width: 36, height: 36, borderRadius: "50%", flexShrink: 0,
+                      display: "flex", alignItems: "center", justifyContent: "center",
+                      background: "radial-gradient(circle at 35% 28%, #FFE9B8 0%, #C8A96E 58%, #8B5E3C 100%)",
+                      boxShadow: "0 8px 20px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.55)",
+                    }}>
+                      <CheckCircle sx={{ color: "#123828", fontSize: 21 }} />
+                    </Box>
+                    <Typography sx={{ color: "rgba(255,253,248,0.94)", lineHeight: 1.62, fontSize: "0.95rem", fontWeight: 550, pt: 0.6 }}>
                       {item}
                     </Typography>
                   </Stack>

@@ -275,6 +275,77 @@ export function LivingSoil3D({
   );
 }
 
+/* ───────────── Outcomes: golden contour field / root network ─────────────
+   Animated topographic contour lines (terraced paddy) plus a glowing
+   nutrient/root network over the re-graded current BG photo, with curved
+   horizon edges. Decorative only; pauses off-screen, reduced-motion safe.
+   ──────────────────────────────────────────────────────────────────────── */
+
+const CONTOURS = [
+  "M-60,150 C220,80 430,210 730,150 C1030,90 1240,190 1500,120",
+  "M-60,230 C240,160 460,290 760,225 C1060,160 1260,270 1500,200",
+  "M-60,320 C260,245 480,380 790,310 C1100,240 1290,360 1500,290",
+  "M-60,420 C280,340 510,480 820,405 C1130,330 1320,460 1500,390",
+  "M-60,530 C300,445 540,590 850,510 C1160,430 1350,565 1500,495",
+  "M-60,650 C320,560 570,710 880,625 C1190,540 1380,680 1500,610",
+  "M-60,780 C340,685 600,840 910,750 C1220,660 1400,805 1500,735",
+];
+
+const NODES: Array<[number, number, number]> = [
+  [150, 700, 0], [330, 610, 0.7], [520, 680, 1.4], [700, 580, 0.4],
+  [880, 660, 1.1], [1060, 570, 1.8], [1240, 650, 0.9], [1380, 560, 1.6],
+  [240, 790, 1.2], [620, 780, 0.2], [980, 770, 1.5], [1300, 760, 0.6],
+];
+
+export function OutcomesBackdrop() {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    return pauseOffscreen(el);
+  }, []);
+
+  return (
+    <div ref={ref} className="gaia-outcomes-backdrop" aria-hidden="true">
+      <svg
+        className="gaia-outcomes-svg"
+        viewBox="0 0 1440 900"
+        preserveAspectRatio="xMidYMid slice"
+        focusable="false"
+      >
+        {CONTOURS.map((d, i) => (
+          <path
+            key={d}
+            className="gaia-contour"
+            d={d}
+            style={{ opacity: 0.16 + (i % 3) * 0.09, animationDelay: `${i * -3.2}s` }}
+          />
+        ))}
+        <path
+          className="gaia-rootline"
+          d="M150,700 L330,610 L520,680 L700,580 L880,660 L1060,570 L1240,650 L1380,560"
+        />
+        <path
+          className="gaia-rootline gaia-rootline--soft"
+          d="M240,790 L520,680 L620,780 L880,660 L980,770 L1240,650 L1300,760"
+        />
+        {NODES.map(([cx, cy, delay], i) => (
+          <g key={i}>
+            <circle className="gaia-node-halo" cx={cx} cy={cy} r="17" style={{ animationDelay: `${delay}s` }} />
+            <circle className="gaia-node" cx={cx} cy={cy} r="4.5" style={{ animationDelay: `${delay}s` }} />
+          </g>
+        ))}
+      </svg>
+      <svg className="gaia-horizon gaia-horizon--top" viewBox="0 0 1440 80" preserveAspectRatio="none" focusable="false">
+        <path d="M0,0 L1440,0 L1440,18 C1080,74 720,6 380,44 C220,62 90,58 0,34 Z" />
+      </svg>
+      <svg className="gaia-horizon gaia-horizon--bottom" viewBox="0 0 1440 80" preserveAspectRatio="none" focusable="false">
+        <path d="M0,80 L1440,80 L1440,46 C1100,-8 760,66 420,30 C240,12 100,20 0,48 Z" />
+      </svg>
+    </div>
+  );
+}
+
 /* ───────────────────── 3D tilt wrapper (product cards) ────────────────── */
 
 export function TiltCard({ children }: { children: ReactNode }) {
