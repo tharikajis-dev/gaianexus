@@ -538,7 +538,7 @@ export default function Home() {
 
           {/* Process + Products row */}
           <Grid container spacing={3}>
-            {/* 2-step process */}
+            {/* 3-step process */}
             <Grid size={{ xs: 12, md: 6 }}>
               <Paper
                 elevation={0}
