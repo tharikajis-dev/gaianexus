@@ -46,7 +46,7 @@ export function Footer({
                 <Image src="/assets/gaia-nexus-logo.png" alt="GaiaNexus logo" width={52} height={52} style={{ objectFit: "contain" }} />
               </Box>
               <Box>
-                <Typography fontWeight={600} sx={{ lineHeight: 1.05, letterSpacing: "0.01em", fontFamily: '"Cormorant Garamond", Georgia, serif', fontSize: "1.5rem" }}>
+                <Typography fontWeight={600} sx={{ lineHeight: 1.05, letterSpacing: "0.01em", fontFamily: "var(--font-display-stack)", fontSize: "1.5rem" }}>
                   Gaia Nexus
                 </Typography>
                 <Typography sx={{ fontSize: "0.68rem", color: "rgba(255,255,255,0.45)" }}>

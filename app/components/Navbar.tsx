@@ -75,8 +75,8 @@ export function Navbar({
               <Box>
                 <Typography
                   variant="subtitle1"
-                  fontWeight={800}
-                  sx={{ lineHeight: 1.05, color: "primary.dark", letterSpacing: "0.01em", fontFamily: '"Cormorant Garamond", Georgia, serif', fontSize: "1.45rem" }}
+                  fontWeight={600}
+                  sx={{ lineHeight: 1.05, color: "primary.dark", letterSpacing: "0.01em", fontFamily: "var(--font-display-stack)", fontSize: "1.45rem" }}
                 >
                   Gaia Nexus
                 </Typography>

@@ -38,6 +38,7 @@ import { useLocale } from "@/app/hooks/useLocale";
 import { Navbar } from "@/app/components/Navbar";
 import { Footer } from "@/app/components/Footer";
 import { SectionEyebrow } from "@/app/components/SectionEyebrow";
+import { Hero3DScene, LivingSoil3D, TiltCard } from "@/app/components/ThreeD";
 
 export default function Home() {
   const [locale, setLocale] = useLocale();
@@ -91,6 +92,9 @@ export default function Home() {
           backgroundSize: "28px 28px", pointerEvents: "none",
         }} />
 
+        {/* 3D depth scene: floating leaves/seeds/pollen + orbiting logo medallion */}
+        <Hero3DScene />
+
         <Container maxWidth="xl" sx={{ position: "relative", zIndex: 1 }}>
           <Grid container spacing={{ xs: 6, md: 8 }} alignItems="center">
             <Grid size={{ xs: 12, lg: 7 }}>
@@ -111,9 +115,9 @@ export default function Home() {
                 variant="h1"
                 sx={{
                   color: "white",
-                  fontSize: { xs: "3rem", sm: "3.9rem", md: "5rem", lg: "6rem" },
-                  lineHeight: 0.98,
-                  letterSpacing: "-0.01em",
+                  fontSize: { xs: "2.75rem", sm: "3.6rem", md: "4.6rem", lg: "5.4rem" },
+                  lineHeight: 1.02,
+                  letterSpacing: "-0.018em",
                   fontWeight: 600,
                   mb: 3,
                   maxWidth: 760,
@@ -187,7 +191,7 @@ export default function Home() {
                       <Typography
                         sx={{
                           fontSize: { xs: "1.9rem", md: "2.3rem" },
-                          fontFamily: '"Cormorant Garamond", Georgia, serif',
+                          fontFamily: "var(--font-display-stack)",
                           fontWeight: 700,
                           color: "#C8A96E",
                           lineHeight: 1.1,
@@ -285,7 +289,7 @@ export default function Home() {
           {[0, 1].map((copy) => (
             <Stack key={copy} direction="row" spacing={5} sx={{ pr: 5, flexShrink: 0 }} alignItems="center">
               {[...t.hero.stats.map((stat) => `${stat.value} ${stat.label}`), ...t.hero.pillars.items.map((pillar) => pillar.title), t.vision.title].map((item) => (
-                <Typography key={`${copy}-${item}`} sx={{ whiteSpace: "nowrap", fontFamily: '"Cormorant Garamond", Georgia, serif', fontSize: "1.3rem", fontWeight: 600, letterSpacing: "0.04em" }}>
+                <Typography key={`${copy}-${item}`} sx={{ whiteSpace: "nowrap", fontFamily: "var(--font-display-stack)", fontSize: "1.25rem", fontWeight: 600, letterSpacing: "0.01em" }}>
                   {item} <Box component="span" sx={{ color: "#C8A96E", pl: 5 }}>✦</Box>
                 </Typography>
               ))}
@@ -325,14 +329,14 @@ export default function Home() {
                 sx={{
                   color: "rgba(255,255,255,0.85)",
                   fontStyle: "italic",
-                  fontFamily: '"Cormorant Garamond", Georgia, serif',
+                  fontFamily: "var(--font-display-stack)",
                   fontWeight: 500,
                   lineHeight: 1.8,
                   borderLeft: "3px solid",
                   borderColor: "#C8A96E",
                   pl: 3,
                   maxWidth: 560,
-                  fontSize: { xs: "1.35rem", md: "1.6rem" },
+                  fontSize: { xs: "1.25rem", md: "1.45rem" },
                 }}
               >
                 &ldquo;{t.vision.quote}&rdquo;
@@ -522,6 +526,15 @@ export default function Home() {
               );
             })}
           </Grid>
+
+          {/* Living soil: isometric 3D strata (canopy / topsoil / microbes / water) */}
+          <Box sx={{ mb: 8 }}>
+            <LivingSoil3D
+              eyebrow={t.hero.pillars.eyebrow}
+              title={t.hero.pillars.title}
+              items={t.hero.pillars.items}
+            />
+          </Box>
 
           {/* Process + Products row */}
           <Grid container spacing={3}>
@@ -813,19 +826,20 @@ export default function Home() {
               const image = productImages[i];
               return (
                 <Grid key={item.name} size={{ xs: 12, sm: 6, md: 4 }}>
+                  <TiltCard>
                   <Card
                     sx={{
                       height: "100%",
                       borderRadius: "20px",
                       border: "1px solid rgba(30,91,67,0.08)",
                       background: gradients[palette],
-                      transition: "box-shadow 0.2s, transform 0.2s",
-                      "&:hover": { boxShadow: "0 16px 48px rgba(30,91,67,0.12)", transform: "translateY(-4px)" },
+                      transition: "box-shadow 0.35s ease",
+                      "&:hover": { boxShadow: "0 28px 56px rgba(30,91,67,0.20)" },
                       overflow: "hidden",
                     }}
                   >
                     {image ? (
-                      <Box sx={{ position: "relative", aspectRatio: "2 / 3", width: "100%", bgcolor: "#FFFDF8" }}>
+                      <Box className="gaia-tilt-pop" sx={{ position: "relative", aspectRatio: "2 / 3", width: "100%", bgcolor: "#FFFDF8" }}>
                         <Image
                           src={image}
                           alt={item.name}
@@ -876,6 +890,7 @@ export default function Home() {
                       </Typography>
                     </CardContent>
                   </Card>
+                  </TiltCard>
                 </Grid>
               );
             })}
