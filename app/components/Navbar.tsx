@@ -42,6 +42,8 @@ export function Navbar({
   return (
     <>
       <AppBar
+        component="header"
+        aria-label="GaiaNexus main navigation"
         position="sticky"
         color="transparent"
         elevation={0}
@@ -55,7 +57,7 @@ export function Navbar({
         <Container maxWidth="xl">
           <Toolbar disableGutters sx={{ minHeight: { xs: 64, md: 72 }, gap: 2, justifyContent: "space-between" }}>
             {/* Logo */}
-            <Stack direction="row" spacing={1.5} alignItems="center" component="a" href="/" sx={{ textDecoration: "none" }}>
+            <Stack direction="row" spacing={1.5} alignItems="center" component="a" href="/" aria-label="GaiaNexus — home" sx={{ textDecoration: "none" }}>
               <Box
                 sx={{
                   width: 52,

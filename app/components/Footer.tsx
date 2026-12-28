@@ -117,13 +117,13 @@ export function Footer({
             <Stack spacing={2}>
               <Stack direction="row" spacing={1.5} alignItems="center">
                 <MailOutline sx={{ fontSize: 16, color: "#C8A96E" }} />
-                <Typography sx={{ color: "rgba(255,255,255,0.60)", fontSize: "0.85rem" }}>
+                <Typography component="a" href={`mailto:${t.contact.info.email}`} sx={{ color: "rgba(255,255,255,0.60)", fontSize: "0.85rem", textDecoration: "none", "&:hover": { color: "#C8A96E" } }}>
                   {t.contact.info.email}
                 </Typography>
               </Stack>
               <Stack direction="row" spacing={1.5} alignItems="center">
                 <Language sx={{ fontSize: 16, color: "#C8A96E" }} />
-                <Typography sx={{ color: "rgba(255,255,255,0.60)", fontSize: "0.85rem" }}>
+                <Typography component="a" href="https://gaianexus.tech" sx={{ color: "rgba(255,255,255,0.60)", fontSize: "0.85rem", textDecoration: "none", "&:hover": { color: "#C8A96E" } }}>
                   {t.contact.info.website}
                 </Typography>
               </Stack>

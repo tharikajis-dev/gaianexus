@@ -47,6 +47,7 @@ export default function Home() {
   return (
     <Box className="min-h-screen" sx={{ bgcolor: "transparent" }}>
       <Navbar locale={locale} setLocale={setLocale} t={t} />
+      <Box component="main">
 
       {/* ── HERO ── */}
       <Box
@@ -63,9 +64,10 @@ export default function Home() {
         {/* Background photo */}
         <Image
           src="/assets/bg3.png"
-          alt=""
+          alt="Aman natural agricultural inputs in a green systemic farming field"
           fill
           priority
+          sizes="100vw"
           style={{ objectFit: "cover", objectPosition: "72% center", filter: "saturate(1.08) contrast(1.03)" }}
         />
         {/* Cinematic grade: deep green at the text, field visible at right */}
@@ -127,6 +129,7 @@ export default function Home() {
               </Typography>
               <Typography
                 variant="h6"
+                component="p"
                 sx={{
                   color: "rgba(255,255,255,0.72)",
                   fontWeight: 400,
@@ -226,7 +229,7 @@ export default function Home() {
                 >
                   {t.hero.pillars.eyebrow}
                 </Typography>
-                <Typography variant="h5" sx={{ color: "white", fontWeight: 700, mb: 3.5, lineHeight: 1.25 }}>
+                <Typography variant="h5" component="h2" sx={{ color: "white", fontWeight: 700, mb: 3.5, lineHeight: 1.25 }}>
                   {t.hero.pillars.title}
                 </Typography>
 
@@ -303,7 +306,9 @@ export default function Home() {
         <Image
           src="/assets/background.png"
           alt=""
+          aria-hidden="true"
           fill
+          sizes="100vw"
           style={{ objectFit: "cover", objectPosition: "center" }}
         />
         <Box sx={{
@@ -373,7 +378,7 @@ export default function Home() {
       </Box>
 
       {/* ── MISSION / STORY ── */}
-      <Box id="story" sx={{ py: { xs: 9, md: 14 }, bgcolor: "#FAF5EE" }}>
+      <Box component="section" aria-label="Our story and vision" id="story" sx={{ py: { xs: 9, md: 14 }, bgcolor: "#FAF5EE" }}>
         <Container maxWidth="xl">
           <Grid container spacing={{ xs: 6, md: 8 }} alignItems="stretch">
             <Grid size={{ xs: 12, md: 5 }}>
@@ -407,7 +412,7 @@ export default function Home() {
                 }}
               >
                 <SectionEyebrow>{t.mission.features.eyebrow}</SectionEyebrow>
-                <Typography variant="h4" sx={{ mt: 1.25, mb: 3.5, maxWidth: 440 }}>
+                <Typography variant="h4" component="h3" sx={{ mt: 1.25, mb: 3.5, maxWidth: 440 }}>
                   {t.mission.features.title}
                 </Typography>
                 <Grid container spacing={2.5}>
@@ -467,7 +472,7 @@ export default function Home() {
       </Box>
 
       {/* ── TECHNOLOGY ── */}
-      <Box id="technology" sx={{ py: { xs: 9, md: 14 }, bgcolor: "#F3EAD8" }}>
+      <Box component="section" aria-label="Systemic farming technology" id="technology" sx={{ py: { xs: 9, md: 14 }, bgcolor: "#F3EAD8" }}>
         <Container maxWidth="xl">
           {/* Section header */}
           <Box sx={{ mb: { xs: 6, md: 8 }, maxWidth: 700 }}>
@@ -514,7 +519,7 @@ export default function Home() {
                       >
                         {cardIcons[i]}
                       </Box>
-                      <Typography variant="h5" fontWeight={700} sx={{ mb: 1.5, letterSpacing: "-0.01em" }}>
+                      <Typography variant="h5" component="h3" fontWeight={700} sx={{ mb: 1.5, letterSpacing: "-0.01em" }}>
                         {card.title}
                       </Typography>
                       <Typography color="text.secondary" sx={{ lineHeight: 1.7 }}>
@@ -553,7 +558,7 @@ export default function Home() {
                 }}
               >
                 <SectionEyebrow>{t.technology.process.eyebrow}</SectionEyebrow>
-                <Typography variant="h4" sx={{ mt: 1.25, mb: 4 }}>
+                <Typography variant="h4" component="h3" sx={{ mt: 1.25, mb: 4 }}>
                   {t.technology.process.title}
                 </Typography>
                 <Stack spacing={4}>
@@ -594,7 +599,7 @@ export default function Home() {
                           >
                             STEP {step.step}
                           </Typography>
-                          <Typography variant="h6" fontWeight={700} sx={{ mb: 0.5, mt: 0.25 }}>
+                          <Typography variant="h6" component="h4" fontWeight={700} sx={{ mb: 0.5, mt: 0.25 }}>
                             {step.title}
                           </Typography>
                           <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.65 }}>
@@ -679,6 +684,7 @@ export default function Home() {
           src="/assets/bg3.png"
           alt="Systemic farming in the field — defense priming and harvest"
           fill
+          sizes="100vw"
           style={{ objectFit: "cover", objectPosition: "center 62%", filter: "saturate(1.1) contrast(1.03)" }}
         />
         <Box
@@ -691,6 +697,7 @@ export default function Home() {
         <Container maxWidth="xl" sx={{ position: "relative", height: "100%", display: "flex", alignItems: "flex-end", pb: { xs: 4, md: 6 } }}>
           <Typography
             variant="h4"
+            component="p"
             sx={{ color: "#FAF5EE", fontWeight: 600, maxWidth: 640, lineHeight: 1.08, fontSize: { xs: "2.1rem", md: "3.2rem" } }}
           >
             {t.technology.process.title}
@@ -700,6 +707,8 @@ export default function Home() {
 
       {/* ── BENEFITS ── */}
       <Box
+        component="section"
+        aria-label="What you can expect from systemic farming"
         id="benefits"
         sx={{
           py: { xs: 12, md: 17 },
@@ -805,7 +814,7 @@ export default function Home() {
       </Box>
 
       {/* ── PRODUCTS ── */}
-      <Box id="products" sx={{ py: { xs: 9, md: 14 }, bgcolor: "#FAF5EE", scrollMarginTop: 80 }}>
+      <Box component="section" aria-label="Aman Series products" id="products" sx={{ py: { xs: 9, md: 14 }, bgcolor: "#FAF5EE", scrollMarginTop: 80 }}>
         <Container maxWidth="xl">
           <Box sx={{ mb: { xs: 6, md: 8 }, textAlign: "center", maxWidth: 640, mx: "auto" }}>
             <SectionEyebrow>{t.products.eyebrow}</SectionEyebrow>
@@ -858,7 +867,7 @@ export default function Home() {
                       {image && (
                         <Image
                           src={image}
-                          alt={item.name}
+                          alt={`${item.name} — ${item.tag}`}
                           fill
                           sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
                           style={{ objectFit: "contain", objectPosition: "center", padding: "12px 0", filter: "drop-shadow(0 18px 24px rgba(0,0,0,0.45))" }}
@@ -881,7 +890,7 @@ export default function Home() {
                           height: 24,
                         }}
                       />
-                      <Typography variant="h5" fontWeight={700} sx={{ mb: 2, letterSpacing: "-0.01em" }}>
+                      <Typography variant="h5" component="h3" fontWeight={700} sx={{ mb: 2, letterSpacing: "-0.01em" }}>
                         {item.name}
                       </Typography>
                       <Typography color="text.secondary" sx={{ lineHeight: 1.75 }}>
@@ -916,7 +925,7 @@ export default function Home() {
       </Box>
 
       {/* ── MARKETING PARTNERS ── */}
-      <Box id="partners" sx={{ py: { xs: 9, md: 14 }, bgcolor: "white", scrollMarginTop: 80 }}>
+      <Box component="section" aria-label="Marketing and distribution partners" id="partners" sx={{ py: { xs: 9, md: 14 }, bgcolor: "white", scrollMarginTop: 80 }}>
         <Container maxWidth="xl">
           <Box sx={{ textAlign: "center", maxWidth: 720, mx: "auto", mb: { xs: 6, md: 8 } }}>
             <SectionEyebrow>{t.partners.eyebrow}</SectionEyebrow>
@@ -978,7 +987,7 @@ export default function Home() {
       </Box>
 
       {/* ── CONTACT ── */}
-      <Box id="contact" sx={{ py: { xs: 9, md: 14 }, bgcolor: "#F3EAD8" }}>
+      <Box component="section" aria-label="Contact GaiaNexus" id="contact" sx={{ py: { xs: 9, md: 14 }, bgcolor: "#F3EAD8" }}>
         <Container maxWidth="xl">
           <Grid container spacing={{ xs: 6, md: 8 }} alignItems="center">
             {/* Intro */}
@@ -1142,7 +1151,9 @@ export default function Home() {
         <Image
           src="/assets/bg2.png"
           alt=""
+          aria-hidden="true"
           fill
+          sizes="100vw"
           style={{ objectFit: "cover", objectPosition: "center" }}
         />
         <Box sx={{
@@ -1189,6 +1200,7 @@ export default function Home() {
         </Container>
       </Box>
 
+      </Box>
       <Footer locale={locale} setLocale={setLocale} t={t} />
     </Box>
   );

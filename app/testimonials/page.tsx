@@ -24,11 +24,11 @@ export default function TestimonialsPage() {
     <Box className="min-h-screen" sx={{ bgcolor: "transparent" }}>
       <Navbar locale={locale} setLocale={setLocale} t={t} />
 
-      <Box sx={{ py: { xs: 9, md: 14 } }}>
+      <Box component="main" sx={{ py: { xs: 9, md: 14 } }}>
         <Container maxWidth="xl">
           <Box sx={{ textAlign: "center", maxWidth: 720, mx: "auto", mb: { xs: 6, md: 8 } }}>
             <SectionEyebrow>{t.testimonials.eyebrow}</SectionEyebrow>
-            <Typography variant="h2" sx={{ mt: 1.5, mb: 2 }}>
+            <Typography variant="h2" component="h1" sx={{ mt: 1.5, mb: 2 }}>
               {t.testimonials.title}
             </Typography>
             <Typography color="text.secondary" sx={{ lineHeight: 1.75 }}>

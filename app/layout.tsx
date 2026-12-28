@@ -1,7 +1,16 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Providers from "./providers";
 import Chatbot from "./components/Chatbot";
+import {
+  HOME_DESCRIPTION,
+  HOME_TITLE,
+  OG_IMAGE,
+  SEO_KEYWORDS,
+  SITE_NAME,
+  SITE_URL,
+  structuredData,
+} from "./seo";
 import "./globals.css";
 
 /**
@@ -50,10 +59,70 @@ const manrope = localFont({
   fallback: ["Segoe UI", "Helvetica Neue", "Helvetica", "Arial", "sans-serif"],
 });
 
+export const viewport: Viewport = {
+  themeColor: "#081C14",
+};
+
 export const metadata: Metadata = {
-  title: "GaiaNexus — Food That Nourishes. Farming That Heals.",
-  description:
-    "GaiaNexus Private Limited delivers systemic farming solutions that bridge natural farming with commercial efficiency — without harmful pesticides. Dual defense & growth technology for large-scale agriculture.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: HOME_TITLE,
+    template: "%s | GaiaNexus",
+  },
+  description: HOME_DESCRIPTION,
+  keywords: SEO_KEYWORDS,
+  applicationName: SITE_NAME,
+  authors: [{ name: "GaiaNexus Private Limited", url: SITE_URL }],
+  creator: "GaiaNexus Private Limited",
+  publisher: "GaiaNexus Private Limited",
+  category: "agriculture",
+  alternates: {
+    canonical: SITE_URL,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    locale: "en_IN",
+    alternateLocale: ["ta_IN", "zh_CN", "ar"],
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    url: SITE_URL,
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    images: [OG_IMAGE.url],
+  },
+  icons: {
+    icon: "/icon.png",
+    apple: "/apple-icon.png",
+  },
+  manifest: "/manifest.webmanifest",
+  // Search-engine verification codes are env-driven so no placeholder
+  // codes are ever shipped: set GOOGLE_SITE_VERIFICATION /
+  // BING_SITE_VERIFICATION in Vercel after registering in Search
+  // Console / Bing Webmaster Tools (see SEO.md).
+  verification: {
+    ...(process.env.GOOGLE_SITE_VERIFICATION
+      ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+      : {}),
+    ...(process.env.BING_SITE_VERIFICATION
+      ? { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION } }
+      : {}),
+  },
 };
 
 export default function RootLayout({
@@ -67,6 +136,12 @@ export default function RootLayout({
         suppressHydrationWarning
         className={`${fraunces.variable} ${manrope.variable}`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData()),
+          }}
+        />
         <Providers>
           {children}
           <Chatbot />
