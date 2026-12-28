@@ -541,6 +541,7 @@ export default function Home() {
             {/* 3-step process */}
             <Grid size={{ xs: 12, md: 6 }}>
               <Paper
+                id="process"
                 elevation={0}
                 sx={{
                   p: { xs: 3, md: 4 },
@@ -548,6 +549,7 @@ export default function Home() {
                   height: "100%",
                   border: "1px solid rgba(30,91,67,0.08)",
                   bgcolor: "white",
+                  scrollMarginTop: 100,
                 }}
               >
                 <SectionEyebrow>{t.technology.process.eyebrow}</SectionEyebrow>
@@ -803,7 +805,7 @@ export default function Home() {
       </Box>
 
       {/* ── PRODUCTS ── */}
-      <Box sx={{ py: { xs: 9, md: 14 }, bgcolor: "#FAF5EE" }}>
+      <Box id="products" sx={{ py: { xs: 9, md: 14 }, bgcolor: "#FAF5EE", scrollMarginTop: 80 }}>
         <Container maxWidth="xl">
           <Box sx={{ mb: { xs: 6, md: 8 }, textAlign: "center", maxWidth: 640, mx: "auto" }}>
             <SectionEyebrow>{t.products.eyebrow}</SectionEyebrow>
@@ -914,7 +916,7 @@ export default function Home() {
       </Box>
 
       {/* ── MARKETING PARTNERS ── */}
-      <Box sx={{ py: { xs: 9, md: 14 }, bgcolor: "white" }}>
+      <Box id="partners" sx={{ py: { xs: 9, md: 14 }, bgcolor: "white", scrollMarginTop: 80 }}>
         <Container maxWidth="xl">
           <Box sx={{ textAlign: "center", maxWidth: 720, mx: "auto", mb: { xs: 6, md: 8 } }}>
             <SectionEyebrow>{t.partners.eyebrow}</SectionEyebrow>

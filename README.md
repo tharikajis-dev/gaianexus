@@ -61,3 +61,21 @@ If `BROCHURE_URL` is set and the visitor ticks the brochure option, the app also
 
 Vercel will auto-detect `Next.js` with the default build settings.
 # gaianexus
+
+## Chatbot ("Ask Gaia")
+
+A floating chatbot answers visitor questions from the website's own
+content — no API key or external service required, and nothing typed
+into it is stored or transmitted.
+
+- `app/components/Chatbot.tsx` — chat UI (launcher, panel, chips, actions)
+- `app/components/chatbot-knowledge.ts` — local knowledge engine:
+  products, pillars, Three-Step Process, benefits, partnerships,
+  brochure and contact handoffs, with pricing/dosage questions routed
+  to the team instead of guessed.
+
+Future AI upgrade: add a server-only route such as
+`app/api/chat/route.ts`, read `OPENAI_API_KEY` from the environment
+there (never in client code), ground replies on the same knowledge
+facts, and call it from `Chatbot.tsx` with `answerQuestion()` kept as
+the offline fallback.

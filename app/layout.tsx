@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Providers from "./providers";
+import Chatbot from "./components/Chatbot";
 import "./globals.css";
 
 /**
@@ -66,7 +67,10 @@ export default function RootLayout({
         suppressHydrationWarning
         className={`${fraunces.variable} ${manrope.variable}`}
       >
-        <Providers>{children}</Providers>
+        <Providers>
+          {children}
+          <Chatbot />
+        </Providers>
       </body>
     </html>
   );
