@@ -19,7 +19,7 @@ export function Footer({
     <Box
       component="footer"
       sx={{
-        bgcolor: "#0D2A1E",
+        bgcolor: "#081C14",
         color: "white",
         pt: { xs: 8, md: 10 },
         pb: { xs: 5, md: 6 },
@@ -32,20 +32,21 @@ export function Footer({
             <Stack direction="row" spacing={1.5} alignItems="center" mb={2.5}>
               <Box
                 sx={{
-                  width: 40,
-                  height: 40,
-                  borderRadius: "10px",
-                  bgcolor: "white",
+                  width: 56,
+                  height: 56,
+                  borderRadius: "14px",
+                  bgcolor: "#FAF5EE",
+                  border: "1px solid rgba(200,169,110,0.5)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                   overflow: "hidden",
                 }}
               >
-                <Image src="/assets/gaia-nexus-logo.png" alt="GaiaNexus logo" width={36} height={36} style={{ objectFit: "contain" }} />
+                <Image src="/assets/gaia-nexus-logo.png" alt="GaiaNexus logo" width={52} height={52} style={{ objectFit: "contain" }} />
               </Box>
               <Box>
-                <Typography fontWeight={800} sx={{ lineHeight: 1.1, letterSpacing: "-0.02em" }}>
+                <Typography fontWeight={600} sx={{ lineHeight: 1.05, letterSpacing: "0.01em", fontFamily: '"Cormorant Garamond", Georgia, serif', fontSize: "1.5rem" }}>
                   Gaia Nexus
                 </Typography>
                 <Typography sx={{ fontSize: "0.68rem", color: "rgba(255,255,255,0.45)" }}>
@@ -55,7 +56,7 @@ export function Footer({
             </Stack>
             <Typography
               sx={{
-                color: "#6ECFA0",
+                color: "#C8A96E",
                 fontWeight: 600,
                 fontSize: "0.9rem",
                 mb: 2,
@@ -96,7 +97,7 @@ export function Footer({
                     minWidth: 0,
                     fontSize: "0.88rem",
                     fontWeight: 500,
-                    "&:hover": { color: "#6ECFA0", bgcolor: "transparent" },
+                    "&:hover": { color: "#C8A96E", bgcolor: "transparent" },
                   }}
                 >
                   {link.label}
@@ -115,13 +116,13 @@ export function Footer({
             </Typography>
             <Stack spacing={2}>
               <Stack direction="row" spacing={1.5} alignItems="center">
-                <MailOutline sx={{ fontSize: 16, color: "#6ECFA0" }} />
+                <MailOutline sx={{ fontSize: 16, color: "#C8A96E" }} />
                 <Typography sx={{ color: "rgba(255,255,255,0.60)", fontSize: "0.85rem" }}>
                   {t.contact.info.email}
                 </Typography>
               </Stack>
               <Stack direction="row" spacing={1.5} alignItems="center">
-                <Language sx={{ fontSize: 16, color: "#6ECFA0" }} />
+                <Language sx={{ fontSize: 16, color: "#C8A96E" }} />
                 <Typography sx={{ color: "rgba(255,255,255,0.60)", fontSize: "0.85rem" }}>
                   {t.contact.info.website}
                 </Typography>
@@ -139,7 +140,7 @@ export function Footer({
                 p: 3,
                 borderRadius: "16px",
                 bgcolor: "rgba(30,91,67,0.35)",
-                border: "1px solid rgba(110,207,160,0.15)",
+                border: "1px solid rgba(200,169,110,0.15)",
               }}
             >
               <Typography fontWeight={700} sx={{ mb: 1, fontSize: "0.95rem" }}>
@@ -156,10 +157,10 @@ export function Footer({
                 fullWidth
                 startIcon={<Download sx={{ fontSize: 16 }} />}
                 sx={{
-                  color: "#6ECFA0",
-                  borderColor: "rgba(110,207,160,0.35)",
+                  color: "#C8A96E",
+                  borderColor: "rgba(200,169,110,0.35)",
                   fontWeight: 700,
-                  "&:hover": { bgcolor: "rgba(110,207,160,0.10)", borderColor: "#6ECFA0" },
+                  "&:hover": { bgcolor: "rgba(200,169,110,0.10)", borderColor: "#C8A96E" },
                 }}
               >
                 {t.contact.brochureLabel}
@@ -185,12 +186,12 @@ export function Footer({
                 size="small"
                 onClick={() => setLocale(loc)}
                 sx={{
-                  color: locale === loc ? "#6ECFA0" : "rgba(255,255,255,0.35)",
+                  color: locale === loc ? "#C8A96E" : "rgba(255,255,255,0.35)",
                   fontWeight: locale === loc ? 700 : 400,
                   minWidth: 0,
                   px: 1,
                   fontSize: "0.78rem",
-                  "&:hover": { color: "#6ECFA0", bgcolor: "transparent" },
+                  "&:hover": { color: "#C8A96E", bgcolor: "transparent" },
                 }}
               >
                 {localeLabels[loc]}

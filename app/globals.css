@@ -17,9 +17,30 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background:
-    linear-gradient(rgba(244, 248, 245, 0.94), rgba(244, 248, 245, 0.94)),
-    url("/assets/background.png") center / cover fixed no-repeat;
+  overflow-x: hidden;
+  background: #faf5ee;
+  color: #14231b;
+}
+
+::selection {
+  background: #c8a96e;
+  color: #081c14;
+}
+
+@keyframes gaia-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.gaia-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: gaia-marquee 32s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gaia-marquee-track { animation: none; }
+  html { scroll-behavior: auto; }
 }
 
 a {

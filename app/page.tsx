@@ -52,22 +52,25 @@ export default function Home() {
         sx={{
           position: "relative",
           overflow: "hidden",
-          pt: { xs: 8, md: 12 },
-          pb: { xs: 8, md: 12 },
+          pt: { xs: 9, md: 14 },
+          pb: { xs: 9, md: 14 },
+          minHeight: { md: "92vh" },
+          display: "flex",
+          alignItems: "center",
         }}
       >
         {/* Background photo */}
         <Image
-          src="/assets/hero-banner-1.png"
+          src="/assets/bg3.png"
           alt=""
           fill
           priority
-          style={{ objectFit: "cover", objectPosition: "center" }}
+          style={{ objectFit: "cover", objectPosition: "72% center", filter: "saturate(1.08) contrast(1.03)" }}
         />
-        {/* Brand color overlay for contrast */}
+        {/* Cinematic grade: deep green at the text, field visible at right */}
         <Box sx={{
           position: "absolute", inset: 0,
-          background: "linear-gradient(135deg, rgba(13,42,30,0.97) 0%, rgba(18,56,40,0.95) 40%, rgba(30,91,67,0.94) 75%, rgba(25,91,138,0.94) 100%)",
+          background: "linear-gradient(90deg, rgba(8,28,20,0.94) 0%, rgba(13,42,30,0.84) 42%, rgba(13,42,30,0.38) 72%, rgba(13,42,30,0.18) 100%), linear-gradient(0deg, rgba(8,28,20,0.55) 0%, transparent 45%)",
           pointerEvents: "none",
         }} />
         {/* Decorative circles */}
@@ -78,7 +81,7 @@ export default function Home() {
         }} />
         <Box sx={{
           position: "absolute", bottom: -120, left: -60, width: 500, height: 500,
-          borderRadius: "50%", background: "radial-gradient(circle, rgba(25,91,138,0.15) 0%, transparent 70%)",
+          borderRadius: "50%", background: "radial-gradient(circle, rgba(139,94,60,0.15) 0%, transparent 70%)",
           pointerEvents: "none",
         }} />
         {/* Leaf dots pattern */}
@@ -108,12 +111,12 @@ export default function Home() {
                 variant="h1"
                 sx={{
                   color: "white",
-                  fontSize: { xs: "2.4rem", sm: "3rem", md: "3.8rem", lg: "4.4rem" },
-                  lineHeight: 1.0,
-                  letterSpacing: "-0.03em",
-                  fontWeight: 800,
+                  fontSize: { xs: "3rem", sm: "3.9rem", md: "5rem", lg: "6rem" },
+                  lineHeight: 0.98,
+                  letterSpacing: "-0.01em",
+                  fontWeight: 600,
                   mb: 3,
-                  maxWidth: 700,
+                  maxWidth: 760,
                 }}
               >
                 {t.hero.title}
@@ -140,11 +143,13 @@ export default function Home() {
                   size="large"
                   startIcon={<Download />}
                   sx={{
-                    color: "white !important",
-                    fontWeight: 700,
+                    color: "#081C14 !important",
+                    background: "linear-gradient(135deg, #E7D3A7 0%, #C8A96E 55%, #B08844 100%)",
+                    fontWeight: 800,
                     px: 4,
                     py: 1.5,
-                    boxShadow: "0 8px 24px rgba(0,0,0,0.18)",
+                    boxShadow: "0 12px 32px rgba(0,0,0,0.35)",
+                    "&:hover": { background: "linear-gradient(135deg, #F0E4CE 0%, #C8A96E 60%, #8B5E3C 100%)" },
                   }}
                 >
                   {t.hero.cta_primary}
@@ -181,9 +186,10 @@ export default function Home() {
                     >
                       <Typography
                         sx={{
-                          fontSize: { xs: "1.5rem", md: "1.75rem" },
-                          fontWeight: 800,
-                          color: "#6ECFA0",
+                          fontSize: { xs: "1.9rem", md: "2.3rem" },
+                          fontFamily: '"Cormorant Garamond", Georgia, serif',
+                          fontWeight: 700,
+                          color: "#C8A96E",
                           lineHeight: 1.1,
                           letterSpacing: "-0.02em",
                         }}
@@ -212,7 +218,7 @@ export default function Home() {
               >
                 <Typography
                   variant="overline"
-                  sx={{ color: "#6ECFA0", fontWeight: 700, letterSpacing: "0.14em", display: "block", mb: 1 }}
+                  sx={{ color: "#C8A96E", fontWeight: 700, letterSpacing: "0.14em", display: "block", mb: 1 }}
                 >
                   {t.hero.pillars.eyebrow}
                 </Typography>
@@ -230,8 +236,8 @@ export default function Home() {
                           sx={{
                             width: 44,
                             height: 44,
-                            bgcolor: "rgba(110,207,160,0.15)",
-                            color: "#6ECFA0",
+                            bgcolor: "rgba(200,169,110,0.15)",
+                            color: "#C8A96E",
                             borderRadius: "12px",
                             flexShrink: 0,
                           }}
@@ -259,9 +265,9 @@ export default function Home() {
                       label={tag}
                       size="small"
                       sx={{
-                        bgcolor: "rgba(110,207,160,0.12)",
-                        color: "#9DE5C0",
-                        border: "1px solid rgba(110,207,160,0.20)",
+                        bgcolor: "rgba(200,169,110,0.12)",
+                        color: "#E7D3A7",
+                        border: "1px solid rgba(200,169,110,0.20)",
                         fontSize: "0.73rem",
                       }}
                     />
@@ -273,17 +279,32 @@ export default function Home() {
         </Container>
       </Box>
 
+      {/* ── MARQUEE ── */}
+      <Box aria-hidden="true" sx={{ bgcolor: "#081C14", color: "#E7D3A7", overflow: "hidden", py: 1.75, borderTop: "1px solid rgba(200,169,110,0.45)", borderBottom: "1px solid rgba(200,169,110,0.45)" }}>
+        <Box className="gaia-marquee-track">
+          {[0, 1].map((copy) => (
+            <Stack key={copy} direction="row" spacing={5} sx={{ pr: 5, flexShrink: 0 }} alignItems="center">
+              {[...t.hero.stats.map((stat) => `${stat.value} ${stat.label}`), ...t.hero.pillars.items.map((pillar) => pillar.title), t.vision.title].map((item) => (
+                <Typography key={`${copy}-${item}`} sx={{ whiteSpace: "nowrap", fontFamily: '"Cormorant Garamond", Georgia, serif', fontSize: "1.3rem", fontWeight: 600, letterSpacing: "0.04em" }}>
+                  {item} <Box component="span" sx={{ color: "#C8A96E", pl: 5 }}>✦</Box>
+                </Typography>
+              ))}
+            </Stack>
+          ))}
+        </Box>
+      </Box>
+
       {/* ── VISION ── */}
       <Box sx={{ position: "relative", overflow: "hidden", py: { xs: 7, md: 10 } }}>
         <Image
-          src="/assets/hero-banner-2.png"
+          src="/assets/background.png"
           alt=""
           fill
           style={{ objectFit: "cover", objectPosition: "center" }}
         />
         <Box sx={{
           position: "absolute", inset: 0,
-          background: "linear-gradient(135deg, rgba(13,42,30,0.96) 0%, rgba(18,56,40,0.94) 45%, rgba(25,91,138,0.92) 100%)",
+          background: "linear-gradient(100deg, rgba(8,28,20,0.93) 0%, rgba(13,42,30,0.82) 55%, rgba(13,42,30,0.45) 100%)",
           pointerEvents: "none",
         }} />
         <Container maxWidth="xl" sx={{ position: "relative" }}>
@@ -291,7 +312,7 @@ export default function Home() {
             <Grid size={{ xs: 12, md: 7 }}>
               <Typography
                 variant="overline"
-                sx={{ color: "#6ECFA0", fontWeight: 800, letterSpacing: "0.16em", display: "block", fontSize: "0.72rem" }}
+                sx={{ color: "#C8A96E", fontWeight: 800, letterSpacing: "0.16em", display: "block", fontSize: "0.72rem" }}
               >
                 {t.vision.eyebrow}
               </Typography>
@@ -304,13 +325,14 @@ export default function Home() {
                 sx={{
                   color: "rgba(255,255,255,0.85)",
                   fontStyle: "italic",
-                  fontWeight: 400,
+                  fontFamily: '"Cormorant Garamond", Georgia, serif',
+                  fontWeight: 500,
                   lineHeight: 1.8,
                   borderLeft: "3px solid",
-                  borderColor: "#6ECFA0",
+                  borderColor: "#C8A96E",
                   pl: 3,
                   maxWidth: 560,
-                  fontSize: { xs: "1rem", md: "1.15rem" },
+                  fontSize: { xs: "1.35rem", md: "1.6rem" },
                 }}
               >
                 &ldquo;{t.vision.quote}&rdquo;
@@ -332,7 +354,7 @@ export default function Home() {
                       }}
                     >
                       <Stack direction="row" spacing={1.5} alignItems="flex-start">
-                        <CheckCircle sx={{ color: "#6ECFA0", fontSize: 20, mt: "1px", flexShrink: 0 }} />
+                        <CheckCircle sx={{ color: "#C8A96E", fontSize: 20, mt: "1px", flexShrink: 0 }} />
                         <Typography fontWeight={600} sx={{ fontSize: "0.92rem", lineHeight: 1.5, color: "white" }}>
                           {item}
                         </Typography>
@@ -347,7 +369,7 @@ export default function Home() {
       </Box>
 
       {/* ── MISSION / STORY ── */}
-      <Box id="story" sx={{ py: { xs: 9, md: 14 }, bgcolor: "white" }}>
+      <Box id="story" sx={{ py: { xs: 9, md: 14 }, bgcolor: "#FAF5EE" }}>
         <Container maxWidth="xl">
           <Grid container spacing={{ xs: 6, md: 8 }} alignItems="stretch">
             <Grid size={{ xs: 12, md: 5 }}>
@@ -373,7 +395,7 @@ export default function Home() {
             <Grid size={{ xs: 12, md: 7 }}>
               <Box
                 sx={{
-                  bgcolor: "#F4F8F5",
+                  bgcolor: "#FAF5EE",
                   borderRadius: "24px",
                   p: { xs: 3, md: 4.5 },
                   height: "100%",
@@ -416,7 +438,7 @@ export default function Home() {
                               width: 40,
                               height: 40,
                               mb: 1.5,
-                              bgcolor: i === 1 ? "rgba(25,91,138,0.10)" : "rgba(30,91,67,0.08)",
+                              bgcolor: i === 1 ? "rgba(139,94,60,0.10)" : "rgba(30,91,67,0.08)",
                               color: i === 1 ? "secondary.main" : "primary.main",
                               borderRadius: "10px",
                             }}
@@ -441,7 +463,7 @@ export default function Home() {
       </Box>
 
       {/* ── TECHNOLOGY ── */}
-      <Box id="technology" sx={{ py: { xs: 9, md: 14 }, bgcolor: "#F4F8F5" }}>
+      <Box id="technology" sx={{ py: { xs: 9, md: 14 }, bgcolor: "#F3EAD8" }}>
         <Container maxWidth="xl">
           {/* Section header */}
           <Box sx={{ mb: { xs: 6, md: 8 }, maxWidth: 700 }}>
@@ -460,7 +482,7 @@ export default function Home() {
                 <Agriculture key="ag" />,
                 <EmojiNature key="en" />,
               ];
-              const cardColors = ["#1E5B43", "#195B8A", "#1E5B43"];
+              const cardColors = ["#1E5B43", "#8B5E3C", "#1E5B43"];
               return (
                 <Grid key={card.title} size={{ xs: 12, md: 4 }}>
                   <Card
@@ -530,7 +552,7 @@ export default function Home() {
                             sx={{
                               width: 52,
                               height: 52,
-                              bgcolor: i === 1 ? "rgba(25,91,138,0.08)" : "rgba(30,91,67,0.08)",
+                              bgcolor: i === 1 ? "rgba(139,94,60,0.08)" : "rgba(30,91,67,0.08)",
                               color: i === 1 ? "secondary.main" : "primary.main",
                               borderRadius: "14px",
                             }}
@@ -598,9 +620,9 @@ export default function Home() {
                           p: 2.5,
                           borderRadius: "14px",
                           border: "1px solid rgba(30,91,67,0.08)",
-                          bgcolor: "#F9FCF9",
+                          bgcolor: "#FFFDF8",
                           transition: "all 0.2s",
-                          "&:hover": { bgcolor: "#EDF5EF", borderColor: "rgba(30,91,67,0.18)" },
+                          "&:hover": { bgcolor: "#F3EAD8", borderColor: "rgba(30,91,67,0.18)" },
                         }}
                       >
                         <Stack direction="row" spacing={2} alignItems="flex-start">
@@ -609,7 +631,7 @@ export default function Home() {
                             sx={{
                               width: 44,
                               height: 44,
-                              bgcolor: i === 1 ? "rgba(25,91,138,0.08)" : i === 2 ? "rgba(138,90,43,0.08)" : "rgba(30,91,67,0.08)",
+                              bgcolor: i === 1 ? "rgba(139,94,60,0.08)" : i === 2 ? "rgba(138,90,43,0.08)" : "rgba(30,91,67,0.08)",
                               color: productColors[i],
                               borderRadius: "12px",
                               flexShrink: 0,
@@ -637,24 +659,24 @@ export default function Home() {
       </Box>
 
       {/* ── FIELD VISUAL BANNER ── */}
-      <Box sx={{ position: "relative", height: { xs: 280, md: 420 }, overflow: "hidden" }}>
+      <Box sx={{ position: "relative", height: { xs: 320, md: 520 }, overflow: "hidden" }}>
         <Image
           src="/assets/bg3.png"
           alt="Systemic farming in the field — defense priming and harvest"
           fill
-          style={{ objectFit: "cover", objectPosition: "center" }}
+          style={{ objectFit: "cover", objectPosition: "center 62%", filter: "saturate(1.1) contrast(1.03)" }}
         />
         <Box
           sx={{
             position: "absolute",
             inset: 0,
-            background: "linear-gradient(180deg, rgba(13,42,30,0.15) 0%, rgba(13,42,30,0.85) 100%)",
+            background: "linear-gradient(180deg, rgba(8,28,20,0.05) 0%, rgba(8,28,20,0.88) 100%)",
           }}
         />
         <Container maxWidth="xl" sx={{ position: "relative", height: "100%", display: "flex", alignItems: "flex-end", pb: { xs: 4, md: 6 } }}>
           <Typography
             variant="h4"
-            sx={{ color: "white", fontWeight: 800, maxWidth: 600, lineHeight: 1.25, fontSize: { xs: "1.6rem", md: "2.2rem" } }}
+            sx={{ color: "#FAF5EE", fontWeight: 600, maxWidth: 640, lineHeight: 1.08, fontSize: { xs: "2.1rem", md: "3.2rem" } }}
           >
             {t.technology.process.title}
           </Typography>
@@ -671,14 +693,14 @@ export default function Home() {
         }}
       >
         <Image
-          src="/assets/hero-banner-3.png"
+          src="/assets/defense-priming-02.png"
           alt=""
           fill
           style={{ objectFit: "cover", objectPosition: "center" }}
         />
         <Box sx={{
           position: "absolute", inset: 0,
-          background: "linear-gradient(135deg, rgba(13,42,30,0.95) 0%, rgba(30,91,67,0.93) 60%, rgba(25,91,138,0.93) 100%)",
+          background: "linear-gradient(105deg, rgba(8,28,20,0.94) 0%, rgba(13,42,30,0.86) 58%, rgba(83,55,36,0.72) 100%)",
           pointerEvents: "none",
         }} />
         <Box sx={{
@@ -691,7 +713,7 @@ export default function Home() {
             <Grid size={{ xs: 12, md: 7 }}>
               <Typography
                 variant="overline"
-                sx={{ color: "#6ECFA0", fontWeight: 700, letterSpacing: "0.14em", display: "block", mb: 1 }}
+                sx={{ color: "#C8A96E", fontWeight: 700, letterSpacing: "0.14em", display: "block", mb: 1 }}
               >
                 {t.benefits.eyebrow}
               </Typography>
@@ -725,12 +747,12 @@ export default function Home() {
                     border: "1px solid rgba(255,255,255,0.10)",
                     backdropFilter: "blur(8px)",
                     transition: "all 0.2s",
-                    "&:hover": { bgcolor: "rgba(255,255,255,0.10)", borderColor: "rgba(110,207,160,0.30)" },
+                    "&:hover": { bgcolor: "rgba(255,255,255,0.10)", borderColor: "rgba(200,169,110,0.30)" },
                     height: "100%",
                   }}
                 >
                   <Stack direction="row" spacing={1.75} alignItems="flex-start">
-                    <CheckCircle sx={{ color: "#6ECFA0", mt: "1px", fontSize: 20, flexShrink: 0 }} />
+                    <CheckCircle sx={{ color: "#C8A96E", mt: "1px", fontSize: 20, flexShrink: 0 }} />
                     <Typography sx={{ color: "rgba(255,255,255,0.82)", lineHeight: 1.6, fontSize: "0.92rem" }}>
                       {item}
                     </Typography>
@@ -743,7 +765,7 @@ export default function Home() {
       </Box>
 
       {/* ── PRODUCTS ── */}
-      <Box sx={{ py: { xs: 9, md: 14 }, bgcolor: "white" }}>
+      <Box sx={{ py: { xs: 9, md: 14 }, bgcolor: "#FAF5EE" }}>
         <Container maxWidth="xl">
           <Box sx={{ mb: { xs: 6, md: 8 }, textAlign: "center", maxWidth: 640, mx: "auto" }}>
             <SectionEyebrow>{t.products.eyebrow}</SectionEyebrow>
@@ -774,17 +796,17 @@ export default function Home() {
               ];
               const gradients = [
                 "linear-gradient(135deg, rgba(30,91,67,0.06) 0%, rgba(30,91,67,0.02) 100%)",
-                "linear-gradient(135deg, rgba(25,91,138,0.06) 0%, rgba(25,91,138,0.02) 100%)",
+                "linear-gradient(135deg, rgba(139,94,60,0.06) 0%, rgba(139,94,60,0.02) 100%)",
                 "linear-gradient(135deg, rgba(138,90,43,0.06) 0%, rgba(138,90,43,0.02) 100%)",
               ];
               const tagColors = [
                 { bgcolor: "rgba(30,91,67,0.08)", color: "primary.main" },
-                { bgcolor: "rgba(25,91,138,0.08)", color: "secondary.main" },
+                { bgcolor: "rgba(139,94,60,0.08)", color: "secondary.main" },
                 { bgcolor: "rgba(138,90,43,0.08)", color: "#6E4A2F" },
               ];
               const avatarColors = [
                 { bgcolor: "rgba(30,91,67,0.10)", color: "primary.main" },
-                { bgcolor: "rgba(25,91,138,0.10)", color: "secondary.main" },
+                { bgcolor: "rgba(139,94,60,0.10)", color: "secondary.main" },
                 { bgcolor: "rgba(138,90,43,0.10)", color: "#8A5A2B" },
               ];
               const palette = i % 3;
@@ -802,14 +824,21 @@ export default function Home() {
                       overflow: "hidden",
                     }}
                   >
-                    {image && (
-                      <Box sx={{ position: "relative", height: 240, width: "100%" }}>
+                    {image ? (
+                      <Box sx={{ position: "relative", aspectRatio: "2 / 3", width: "100%", bgcolor: "#FFFDF8" }}>
                         <Image
                           src={image}
                           alt={item.name}
                           fill
-                          style={{ objectFit: "cover", objectPosition: "top center" }}
+                          sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
+                          style={{ objectFit: "contain", objectPosition: "center" }}
                         />
+                      </Box>
+                    ) : (
+                      <Box sx={{ display: "flex", justifyContent: "center", pt: 4 }}>
+                        <Box sx={{ width: 84, height: 84, borderRadius: "20px", bgcolor: "#FFFDF8", border: "1px solid rgba(200,169,110,0.5)", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
+                          <Image src="/assets/gaia-nexus-logo.png" alt="GaiaNexus logo" width={76} height={76} style={{ objectFit: "contain" }} />
+                        </Box>
                       </Box>
                     )}
                     <CardContent sx={{ p: { xs: 3, md: 4 } }}>
@@ -890,9 +919,9 @@ export default function Home() {
               const partnerIcons = [<Biotech key="ba" />, <Agriculture key="rd" />, <Spa key="ad" />, <EmojiNature key="fc" />];
               const avatarColors = [
                 { bgcolor: "rgba(30,91,67,0.10)", color: "primary.main" },
-                { bgcolor: "rgba(25,91,138,0.10)", color: "secondary.main" },
+                { bgcolor: "rgba(139,94,60,0.10)", color: "secondary.main" },
                 { bgcolor: "rgba(138,90,43,0.10)", color: "#8A5A2B" },
-                { bgcolor: "rgba(110,207,160,0.18)", color: "primary.dark" },
+                { bgcolor: "rgba(200,169,110,0.18)", color: "primary.dark" },
               ];
               return t.partners.items.map((partner, i) => (
                 <Grid key={partner.name} size={{ xs: 12, sm: 6, md: 3 }}>
@@ -935,7 +964,7 @@ export default function Home() {
       </Box>
 
       {/* ── CONTACT ── */}
-      <Box id="contact" sx={{ py: { xs: 9, md: 14 }, bgcolor: "#F4F8F5" }}>
+      <Box id="contact" sx={{ py: { xs: 9, md: 14 }, bgcolor: "#F3EAD8" }}>
         <Container maxWidth="xl">
           <Grid container spacing={{ xs: 6, md: 8 }} alignItems="center">
             {/* Intro */}
@@ -1104,7 +1133,7 @@ export default function Home() {
         />
         <Box sx={{
           position: "absolute", inset: 0,
-          background: "linear-gradient(135deg, rgba(13,42,30,0.97) 0%, rgba(30,91,67,0.96) 60%, rgba(25,91,138,0.95) 100%)",
+          background: "linear-gradient(105deg, rgba(8,28,20,0.92) 0%, rgba(13,42,30,0.80) 55%, rgba(83,55,36,0.62) 100%)",
           pointerEvents: "none",
         }} />
         <Container maxWidth="md" sx={{ position: "relative", zIndex: 1, textAlign: "center" }}>

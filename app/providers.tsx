@@ -18,17 +18,17 @@ let theme = createTheme({
       contrastText: "#ffffff",
     },
     secondary: {
-      main: "#195B8A",
-      dark: "#134870",
+      main: "#8B5E3C",
+      dark: "#6E4A2F",
       contrastText: "#ffffff",
     },
     background: {
-      default: "#F4F8F5",
+      default: "#FAF5EE",
       paper: "#FFFFFF",
     },
     text: {
       primary: "#14231B",
-      secondary: "#5A6860",
+      secondary: "#5F6257",
     },
     success: {
       main: "#2D8C5E",
@@ -41,24 +41,28 @@ let theme = createTheme({
     fontFamily:
       '"Inter", "Avenir Next", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif',
     h1: {
-      fontWeight: 800,
-      letterSpacing: "-0.04em",
-      lineHeight: 0.95,
+      fontFamily: '"Cormorant Garamond", Georgia, "Times New Roman", serif',
+      fontWeight: 600,
+      letterSpacing: "-0.01em",
+      lineHeight: 0.98,
     },
     h2: {
-      fontWeight: 800,
-      letterSpacing: "-0.03em",
-      lineHeight: 1.05,
+      fontFamily: '"Cormorant Garamond", Georgia, "Times New Roman", serif',
+      fontWeight: 600,
+      letterSpacing: "-0.01em",
+      lineHeight: 1.02,
     },
     h3: {
-      fontWeight: 700,
-      letterSpacing: "-0.025em",
-      lineHeight: 1.15,
+      fontFamily: '"Cormorant Garamond", Georgia, "Times New Roman", serif',
+      fontWeight: 600,
+      letterSpacing: "-0.01em",
+      lineHeight: 1.1,
     },
     h4: {
-      fontWeight: 700,
-      letterSpacing: "-0.02em",
-      lineHeight: 1.2,
+      fontFamily: '"Cormorant Garamond", Georgia, "Times New Roman", serif',
+      fontWeight: 600,
+      letterSpacing: "-0.01em",
+      lineHeight: 1.12,
     },
     h5: {
       fontWeight: 700,
@@ -102,9 +106,9 @@ let theme = createTheme({
           fontSize: "0.95rem",
         },
         containedPrimary: {
-          background: "linear-gradient(135deg, #1E5B43 0%, #2A7A5A 100%)",
+          background: "linear-gradient(135deg, #123828 0%, #1E5B43 55%, #8B5E3C 130%)",
           "&:hover": {
-            background: "linear-gradient(135deg, #123828 0%, #1E5B43 100%)",
+            background: "linear-gradient(135deg, #081C14 0%, #123828 60%, #6E4A2F 130%)",
           },
         },
       },
