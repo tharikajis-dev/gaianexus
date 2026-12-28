@@ -16,7 +16,6 @@ import {
   Science,
   Spa,
   WaterDrop,
-  WbSunny,
 } from "@mui/icons-material";
 import {
   Avatar,
@@ -39,6 +38,7 @@ import { Navbar } from "@/app/components/Navbar";
 import { Footer } from "@/app/components/Footer";
 import { SectionEyebrow } from "@/app/components/SectionEyebrow";
 import { Hero3DScene, LivingSoil3D, OutcomesBackdrop, TiltCard } from "@/app/components/ThreeD";
+import { OutcomeIcon, ProductEmblem } from "@/app/components/ProductThumb";
 
 export default function Home() {
   const [locale, setLocale] = useLocale();
@@ -789,7 +789,7 @@ export default function Home() {
                       background: "radial-gradient(circle at 35% 28%, #FFE9B8 0%, #C8A96E 58%, #8B5E3C 100%)",
                       boxShadow: "0 8px 20px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.55)",
                     }}>
-                      <CheckCircle sx={{ color: "#123828", fontSize: 21 }} />
+                      <OutcomeIcon index={i} />
                     </Box>
                     <Typography sx={{ color: "rgba(255,253,248,0.94)", lineHeight: 1.62, fontSize: "0.95rem", fontWeight: 550, pt: 0.6 }}>
                       {item}
@@ -820,18 +820,6 @@ export default function Home() {
                 1: "/assets/aman-bio-cocktail.png",
                 2: "/assets/bacillus-subtilis-seaweed.png",
               };
-              const productIcons = [
-                <WbSunny key="ws" />,
-                <Biotech key="bt" />,
-                <Forest key="fo" />,
-                <Biotech key="bcp" />,
-                <WaterDrop key="oc" />,
-                <Forest key="td" />,
-                <Science key="te" />,
-                <AutoAwesome key="np" />,
-                <Agriculture key="tf" />,
-                <Spa key="tc" />,
-              ];
               const gradients = [
                 "linear-gradient(135deg, rgba(30,91,67,0.06) 0%, rgba(30,91,67,0.02) 100%)",
                 "linear-gradient(135deg, rgba(139,94,60,0.06) 0%, rgba(139,94,60,0.02) 100%)",
@@ -841,11 +829,6 @@ export default function Home() {
                 { bgcolor: "rgba(30,91,67,0.08)", color: "primary.main" },
                 { bgcolor: "rgba(139,94,60,0.08)", color: "secondary.main" },
                 { bgcolor: "rgba(138,90,43,0.08)", color: "#6E4A2F" },
-              ];
-              const avatarColors = [
-                { bgcolor: "rgba(30,91,67,0.10)", color: "primary.main" },
-                { bgcolor: "rgba(139,94,60,0.10)", color: "secondary.main" },
-                { bgcolor: "rgba(138,90,43,0.10)", color: "#8A5A2B" },
               ];
               const palette = i % 3;
               const image = productImages[i];
@@ -863,38 +846,27 @@ export default function Home() {
                       overflow: "hidden",
                     }}
                   >
-                    {image ? (
-                      <Box className="gaia-tilt-pop" sx={{ position: "relative", aspectRatio: "2 / 3", width: "100%", bgcolor: "#FFFDF8" }}>
+                    <Box
+                      className="gaia-tilt-pop gaia-product-thumb"
+                      role="img"
+                      aria-label={item.name}
+                      sx={{ position: "relative", aspectRatio: "4 / 3", width: "100%", overflow: "hidden", borderBottom: "1px solid rgba(200,169,110,0.45)" }}
+                    >
+                      <ProductEmblem index={i} name={item.name} />
+                      {image && (
                         <Image
                           src={image}
                           alt={item.name}
                           fill
                           sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
-                          style={{ objectFit: "contain", objectPosition: "center" }}
+                          style={{ objectFit: "contain", objectPosition: "center", padding: "12px 0", filter: "drop-shadow(0 18px 24px rgba(0,0,0,0.45))" }}
                         />
-                      </Box>
-                    ) : (
-                      <Box sx={{ display: "flex", justifyContent: "center", pt: 4 }}>
-                        <Box sx={{ width: 84, height: 84, borderRadius: "20px", bgcolor: "#FFFDF8", border: "1px solid rgba(200,169,110,0.5)", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
-                          <Image src="/assets/gaia-nexus-logo.png" alt="GaiaNexus logo" width={76} height={76} style={{ objectFit: "contain" }} />
-                        </Box>
-                      </Box>
-                    )}
-                    <CardContent sx={{ p: { xs: 3, md: 4 } }}>
-                      {!image && (
-                        <Avatar
-                          variant="rounded"
-                          sx={{
-                            width: 56,
-                            height: 56,
-                            mb: 2.5,
-                            borderRadius: "16px",
-                            ...avatarColors[palette],
-                          }}
-                        >
-                          {productIcons[i]}
-                        </Avatar>
                       )}
+                      <Box sx={{ position: "absolute", right: 12, bottom: 12, width: 44, height: 44, borderRadius: "50%", bgcolor: "rgba(255,253,248,0.94)", border: "1px solid rgba(200,169,110,0.8)", boxShadow: "0 8px 20px rgba(0,0,0,0.35)", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
+                        <Image src="/assets/gaia-nexus-logo.png" alt="" width={38} height={38} style={{ objectFit: "contain" }} />
+                      </Box>
+                    </Box>
+                    <CardContent sx={{ p: { xs: 3, md: 4 } }}>
                       <Chip
                         label={item.tag}
                         size="small"

@@ -664,3 +664,45 @@ h1, h2, h3, h4 {
     transform: none;
   }
 }
+
+/* ── Product emblem thumbnails ── */
+.gaia-product-thumb-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.gaia-thumb-float {
+  transform-origin: 200px 150px;
+  animation: gaia-thumb-float 5.5s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes gaia-thumb-float {
+  from { transform: translateY(3px); }
+  to { transform: translateY(-5px); }
+}
+.gaia-thumb-ring {
+  transform-origin: 200px 146px;
+  animation: gaia-thumb-spin 36s linear infinite;
+}
+.gaia-thumb-orbit {
+  transform-origin: 200px 142px;
+  animation: gaia-thumb-spin 22s linear infinite reverse;
+}
+@keyframes gaia-thumb-spin {
+  to { transform: rotate(360deg); }
+}
+.gaia-thumb-spark {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: gaia-node-pulse 2.6s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gaia-thumb-float,
+  .gaia-thumb-ring,
+  .gaia-thumb-orbit,
+  .gaia-thumb-spark {
+    animation: none !important;
+  }
+}
